@@ -34,4 +34,5 @@ dependencies = [
     "fasttime",
     "data.table",
     "toml",
+    "parallelly",
 ]

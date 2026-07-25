@@ -6,12 +6,13 @@
 # Load packages required to define the pipeline:
 library(targets)
 library(tarchetypes) # Load other packages as needed.
+library(glue)
 library(crew)
-library(crew.cluster)
+#library(crew.cluster)
 
 # Set target options:
 tar_option_set(
-  packages = c("tibble"), # Packages that your targets need for their tasks.
+  packages = c("tibble", "glue", "here", "stringr", "purrr"), # Packages that your targets need for their tasks.
   # format = "qs", # Optionally set the default storage format. qs is fast.
   #
   # Pipelines that take a long time to run may benefit from
@@ -50,11 +51,13 @@ tar_option_set(
   #     time_minutes = 15,
   #     partition = "hsph",
   #     cpus_per_task = 1,
-  #     n_tasks = 3,
+  #     n_tasks = 5,
   #     script_lines = c("#SBATCH --time=00:15:00")
   #   )
   # )
-  controller = crew_controller_local(workers = 3)
+  #controller = crew_controller_local(workers = parallelly::availableCores()-1)
+
+  controller = crew_controller_local(workers = 50)
 )
 
 # Run the R scripts in the R/ folder with your custom functions:
@@ -63,5 +66,68 @@ tar_option_set(
 
 # Replace the target list below with your own:
 tar_plan(
+  tar_target(
+    name = era5_download,
+    command = {
+      
+      # change to see if it speeds up parsing
+      
+      cmd <- "uv"
+      arguments <- c(
+        "run",
+        "--no-sync",
+        "quarto",
+        "render",
+        download_era5_nb,
+        "--log-level", "debug",
+        "--to", "gfm",
+        "--output", "-",
+        "-P", glue("country:{cds_api_config_dict$country}"),
+        "-P", glue("dataset:{cds_api_config_dict$dataset}"),
+        "-P", glue("variable:{cds_api_config_dict$variable}"),
+        "-P", glue("year:{cds_api_config_dict$year}"),
+        "-P", glue("month:{cds_api_config_dict$month}"),
+        "-P", glue("data_format:{cds_api_config_dict$data_format}"),
+        "-P", glue("download_format:{cds_api_config_dict$download_format}")
+      )
+
+      print(glue("Running command: {cmd} {paste(arguments, collapse = ' ')}"))
+      result <- processx::run(
+        command = cmd,
+        args = arguments,
+        wd = here::here("notebooks"),
+        echo = TRUE,
+        error_on_status = FALSE
+      )
+
+      status <- result$status
+
+      if (result$status != 0L) {
+  	stop(
+    	  paste(
+      	    paste("Command failed with exit status", result$status),
+      	    "--- stdout ---",
+      	    result$stdout,
+      	    "--- stderr ---",
+      	    result$stderr,
+      	    sep = "\n"
+    	  ),
+    	  call. = FALSE
+  	)
+      }
+      result
+
+      # get path to final output file, which is printed to stdout by the notebook
+      str_split(result$stdout, "\n")[[1]] |>
+        keep(~ str_detect(.x, "Final result: ")) |>
+        str_trim() %>%
+        str_remove("Final result: ")
+    }, 
+    pattern = map(cds_api_config_dict),
+    iteration = "list",
+    deployment = "worker",
+    error = "null"
+    # format = "file"
+  ),
   tar_tangle("notebooks/Pipeline.qmd")
 )

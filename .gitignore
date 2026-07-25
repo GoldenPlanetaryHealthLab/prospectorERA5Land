@@ -355,4 +355,11 @@ __marimo__/
 
 
 .spack-env/
+.spack/
+.container-*
+.apptainer-*
 
+rv
+.rv
+**/submitit/**
+.secrets/

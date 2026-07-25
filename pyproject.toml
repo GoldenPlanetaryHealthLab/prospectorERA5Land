@@ -1,7 +1,7 @@
 [project]
-name = "prospectorERA5Land"
+name = "prospectorERA5"
 version = "0.0.1"
-description = "Prospector for the ERA5 Land data Aggregated, Weighted, etc. to the Healthshed in MDG"
+description = "Prospector for the ERA5 data Aggregated, Weighted, etc. to the Healthshed in MDG"
 authors = [
   { name = "GoldenPlanetaryHealthLab" },
 ]
@@ -12,9 +12,13 @@ classifiers = [
     "License :: OSI Approved :: MIT License"
 ]
 dependencies = [
+    "cdsapi>=0.7.7",
+    "country-bounding-boxes>=0.2.3",
     "jupyter>=1.1.1",
     "loguru",
+    "papermill>=2.7.0",
     "pip",
+    "pyprojroot>=0.3.0",
     "python-dotenv",
     "ruff",
     "stagecoach>=0.0.3",

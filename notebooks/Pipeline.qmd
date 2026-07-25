@@ -3,11 +3,7 @@ title: "Pipeline"
 format: html
 ---
 
-This notebook is the orchestrator level of the pipeline.
-It uses `targets` and `tar_tangle` to create a data processing DAG
-for the ERA5-Land data. The DAG is defined in each code chunk as a 
-`tar_target` object when it is assigned, while `tar_tangle()`
-is used to run the pipeline as a `targets` script.
+
 
 ```{r}
 library(here)
@@ -31,7 +27,7 @@ the Gold Mine. We'll use `stagecoach` for this as usual:
 library(here)
 
 stagecoach_manifest <- here("stagecoach_manifest.yml")
-download_era5_script <- here("src", "download_era5.py")
+download_era5_nb <- here("notebooks", "download_era5.qmd")
 ```
 
 ```{r}
@@ -105,6 +101,7 @@ To send an API call, we'll need to convert the tibble to a dictionary:
 
 ```{r}
 #| packages: [purrr, reticulate]
+#| iteration: list
 cds_api_config_dict <- cds_api_config |>
     
     # every single combination of the above variables is too
@@ -130,49 +127,3 @@ cds_api_config_dict <- cds_api_config |>
 The Python function defined in `download_era5.py` will take this dictionary as input and make the API call.
 We'll import it to R using `reticulate`:
 
-
-```{r}
-library(reticulate)
-
-source_python(download_era5_script)
-
-download_era5(cds_api_config_dict[[6336]], here("sandbox"), dry_run = FALSE)
-```
-
-During testing, all the examples less than index 6337 worked, but the one at 
-6337 threw an error. Let's double check this:
-
-```{r}
-{
-    set.seed(as.numeric(now()))
-    #rand_index <- sample(6337:length(cds_api_config_dict), 1)
-    rand_index <- sample(1:6337, 1)
-    print(rand_index)
-    download_era5(cds_api_config_dict[[rand_index]], here("sandbox"), dry_run = FALSE)
-}
-
-```
-
-This is because the API call for that particular 
-combination of parameters is invalid, likely due to the fact that there is no data for that specific combination of country, dataset, variable, year, and month.
-Pretty straightforward! We can use targets to run all of the API calls in
-parallel, right from this notebook:
-
-```{r}
-#| pattern: map(cds_api_config_dict)
-#| packages: [reticulate, here]
-
-raw_era5_download_file <- {
-    
-    if(!testing){
-        source_python(download_era5_script)
-        res <- download_era5(cds_api_config_dict[[1]], here("data", "intermediates"), dry_run = FALSE)
-        res
-    } else {
-        # During testing, we'll just touch the 
-        print(download_era5_script)
-        print(cds_api_config_dict[[1]])
-        
-    }
-}
-```
