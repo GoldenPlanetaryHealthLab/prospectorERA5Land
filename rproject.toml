@@ -35,4 +35,6 @@ dependencies = [
     "data.table",
     "toml",
     "parallelly",
+    "furrr",
+    "tictoc",
 ]

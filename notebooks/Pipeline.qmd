@@ -1,6 +1,7 @@
 ---
 title: "Pipeline"
-format: html
+format: gfm
+
 ---
 
 
@@ -27,7 +28,7 @@ the Gold Mine. We'll use `stagecoach` for this as usual:
 library(here)
 
 stagecoach_manifest <- here("stagecoach_manifest.yml")
-download_era5_nb <- here("notebooks", "download_era5.qmd")
+download_era5_nb <- here("notebooks", "download_era5", "download_era5.qmd")
 ```
 
 ```{r}
@@ -124,6 +125,78 @@ cds_api_config_dict <- cds_api_config |>
     })
 ```
 
-The Python function defined in `download_era5.py` will take this dictionary as input and make the API call.
-We'll import it to R using `reticulate`:
+We can test out how to render a Python notebook from here using `quarto`:
 
+```{r}
+
+```
+
+The test below proves that we can run the Python notebook from R using `quarto`:
+
+```{r}
+ 
+    library(furrr)
+    library(quarto)
+    library(stringr)
+    library(tictoc)
+
+    plan(multisession, workers = 4)
+
+    set.seed(123)
+    cds_api_config_dict |>
+        keep_at(sample(seq_along(cds_api_config_dict), 500)) |>
+        future_imap_dfr(function(config, i) {
+            start_time <- Sys.time()
+            message("Processing ", i)
+
+            render <- glue::glue(
+                "{config$country}_{config$dataset}_{config$variable}_",
+                "{config$year}-{config$month}.md"
+            )
+
+            download <- here(
+                "data",
+                "intermediates",
+                "download_era5_nb",
+                str_replace(render, "\\.md$", ".grib")
+            )
+
+            params <- config |>
+                purrr::list_assign(
+                    output_dir = here(
+                        "data",
+                        "intermediates",
+                        "download_era5_nb"
+                    )
+                ) |>
+                purrr::discard_at(c("time", "day"))
+
+            quarto_render(
+                here(
+                    "notebooks",
+                    "download_era5",
+                    "download_era5.qmd"
+                ),
+                execute_params = params,
+                use_freezer = TRUE,
+                execute_dir = here(),
+                output_file = render,
+                output_format = "gfm"
+            )
+            end_time <- Sys.time()
+            tibble::tibble(
+                output_file = c(here("notebooks", "download_era5", render), download),
+                completed = c(file.exists(here("notebooks", "download_era5", render)), file.exists(download)),
+                time = end_time - start_time,
+                i = i
+            )
+        }) -> results
+
+
+```
+
+In this manner, we can treat quarto like an API, where the parameters can be
+passed back and forth from language to language since Quarto converts them
+to YAML under the hood!
+
+We're going to try out tar_quarto_rep in the targets file!

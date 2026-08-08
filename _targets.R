@@ -8,6 +8,8 @@ library(targets)
 library(tarchetypes) # Load other packages as needed.
 library(glue)
 library(crew)
+library(here)
+library(dplyr)
 #library(crew.cluster)
 
 # Set target options:
@@ -66,68 +68,114 @@ tar_option_set(
 
 # Replace the target list below with your own:
 tar_plan(
-  tar_target(
-    name = era5_download,
-    command = {
-      
-      # change to see if it speeds up parsing
-      
-      cmd <- "uv"
-      arguments <- c(
-        "run",
-        "--no-sync",
-        "quarto",
-        "render",
-        download_era5_nb,
-        "--log-level", "debug",
-        "--to", "gfm",
-        "--output", "-",
-        "-P", glue("country:{cds_api_config_dict$country}"),
-        "-P", glue("dataset:{cds_api_config_dict$dataset}"),
-        "-P", glue("variable:{cds_api_config_dict$variable}"),
-        "-P", glue("year:{cds_api_config_dict$year}"),
-        "-P", glue("month:{cds_api_config_dict$month}"),
-        "-P", glue("data_format:{cds_api_config_dict$data_format}"),
-        "-P", glue("download_format:{cds_api_config_dict$download_format}")
-      )
+  tar_tangle("notebooks/Pipeline.qmd"),
+  tar_quarto_rep(
+	  name = era5_raw_quarto,
+	  path = here("notebooks/download_era5.qmd"),
+	  execute_params = {
+	    cds_api_config %>% 
+	      select(-c(hours, days)) %>% 
+	    distinct() %>%
+	    select(
+		country=countries, dataset=datasets, variable=variables, 
+		year=years, month=months, data_format=data_format, 
+		download_format=download_format
+		) %>% 
+	    mutate(
+	      output_file = here(
+				"notebooks", "logs", 
+				"download_era5", 
+				glue("{dataset}_{country}_{variable}_{year}_{month}.md")
+				)
+	      )
+	},
+	working_directory = here("notebooks"),
+	rep_worker = 1,
+	quiet=FALSE,
+	#batches=12,
+	extra_files = here("data", "intermediates", "download_era5_nb", "*.grib")
+ ),
+tar_target(
+  download_era5_results,
+  {
+    output_name <- sprintf(
+      "%s_%s_%s_%s-%s.md",
+      cds_api_config_dict$country,
+      cds_api_config_dict$dataset,
+      cds_api_config_dict$variable,
+      cds_api_config_dict$year,
+      cds_api_config_dict$month
+    )
 
-      print(glue("Running command: {cmd} {paste(arguments, collapse = ' ')}"))
-      result <- processx::run(
-        command = cmd,
-        args = arguments,
-        wd = here::here("notebooks"),
-        echo = TRUE,
-        error_on_status = FALSE
-      )
+    source_qmd <- here::here(
+      "notebooks",
+      "download_era5",
+      "download_era5.qmd"
+    )
 
-      status <- result$status
+    final_output <- here::here(
+      "notebooks",
+      "download_era5",
+      "logs",
+      output_name
+    )
 
-      if (result$status != 0L) {
-  	stop(
-    	  paste(
-      	    paste("Command failed with exit status", result$status),
-      	    "--- stdout ---",
-      	    result$stdout,
-      	    "--- stderr ---",
-      	    result$stderr,
-      	    sep = "\n"
-    	  ),
-    	  call. = FALSE
-  	)
-      }
-      result
+    dir.create(
+      dirname(final_output),
+      recursive = TRUE,
+      showWarnings = FALSE
+    )
 
-      # get path to final output file, which is printed to stdout by the notebook
-      str_split(result$stdout, "\n")[[1]] |>
-        keep(~ str_detect(.x, "Final result: ")) |>
-        str_trim() %>%
-        str_remove("Final result: ")
-    }, 
-    pattern = map(cds_api_config_dict),
-    iteration = "list",
-    deployment = "worker",
-    error = "null"
-    # format = "file"
-  ),
-  tar_tangle("notebooks/Pipeline.qmd")
+    # Creates and later removes one isolated directory for this branch.
+    render_dir <- withr::local_tempdir(
+      pattern = "era5-quarto-",
+      tmpdir = here::here(".quarto-render")
+    )
+
+    render_qmd <- file.path(
+      render_dir,
+      basename(source_qmd)
+    )
+
+    file.copy(
+      source_qmd,
+      render_qmd,
+      overwrite = TRUE
+    )
+
+    # Prevent discovery of the shared notebooks/_quarto.yml.
+    writeLines(
+      c(
+        "project:",
+        "  type: default",
+        "format: gfm",
+        "execute:",
+        "  freeze: false",
+        "  cache: false"
+      ),
+      file.path(render_dir, "_quarto.yml")
+    )
+
+    quarto::quarto_render(
+      input = render_qmd,
+      output_file = output_name,
+      execute_dir = here::here(),
+      execute_params = cds_api_config_dict,
+      quarto_args = "--no-cache",
+      quiet = FALSE
+    )
+
+    file.copy(
+      file.path(render_dir, output_name),
+      final_output,
+      overwrite = TRUE
+    )
+
+    final_output
+  },
+  pattern = map(cds_api_config_dict),
+  format = "file",
+  deployment = "worker",
+  error = "null"
 )
+  )

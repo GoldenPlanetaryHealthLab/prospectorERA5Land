@@ -1,5 +1,5 @@
 project:
   title: "prospectorERA5"
-  output-dir: "../docs/"
+  #output-dir: "../docs/"
   render: 
     - download_era5.qmd

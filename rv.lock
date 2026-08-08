@@ -465,6 +465,31 @@ force_source = false
 dependencies = []
 
 [[packages]]
+name = "furrr"
+version = "0.4.0"
+source = { repository = "https://cran.r-project.org/" }
+force_source = false
+dependencies = [
+    { name = "future", requirement = "(>= 1.70.0)" },
+    { name = "globals", requirement = "(>= 0.19.1)" },
+    { name = "purrr", requirement = "(>= 1.2.1)" },
+    { name = "rlang", requirement = "(>= 1.1.7)" },
+    { name = "vctrs", requirement = "(>= 0.7.0)" },
+]
+
+[[packages]]
+name = "future"
+version = "1.75.0"
+source = { repository = "https://cran.r-project.org/" }
+force_source = false
+dependencies = [
+    "digest",
+    { name = "globals", requirement = "(>= 0.18.0)" },
+    { name = "listenv", requirement = "(>= 0.8.0)" },
+    { name = "parallelly", requirement = "(>= 1.44.0)" },
+]
+
+[[packages]]
 name = "generics"
 version = "0.1.4"
 source = { repository = "https://cran.r-project.org/" }
@@ -701,6 +726,13 @@ dependencies = [
     { name = "xml2", requirement = "(>= 1.0.0)" },
     { name = "xmlparsedata", requirement = "(>= 1.0.5)" },
 ]
+
+[[packages]]
+name = "listenv"
+version = "1.0.0"
+source = { repository = "https://cran.r-project.org/" }
+force_source = false
+dependencies = []
 
 [[packages]]
 name = "lubridate"
@@ -1248,6 +1280,13 @@ dependencies = [
     { name = "rlang", requirement = "(>= 1.0.2)" },
     { name = "vctrs", requirement = "(>= 0.5.0)" },
 ]
+
+[[packages]]
+name = "tictoc"
+version = "1.2.1"
+source = { repository = "https://cran.r-project.org/" }
+force_source = false
+dependencies = []
 
 [[packages]]
 name = "tidyr"

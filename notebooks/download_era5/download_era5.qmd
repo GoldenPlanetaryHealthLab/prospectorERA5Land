@@ -15,10 +15,11 @@ dataset = "reanalysis-era5-land"
 variable = "2m_temperature"
 year = 2021
 month = "01"
-day = list(range(1, 32))
+#day = list(range(1, 32))
 time = [f"{hour:02d}:00" for hour in range(24)]
 data_format = "grib"
 download_format = "unarchived"
+output_dir = "data/intermediates/download_era5_nb"
 ```
 
 In this notebook, we'll define the general purpose
@@ -35,7 +36,7 @@ import cdsapi
 
 def download_era5(
     request_dict: Dict[str, Any],
-    output_dir: Path = here() / "data" / "intermediates",
+    output_dir: Path = here() / "data" / "intermediates" / "download_era5_nb",
     dry_run: bool = True
     ) -> str:
     """
@@ -44,8 +45,10 @@ def download_era5(
     request_dict = request_dict.copy()
 
     dataset = request_dict.pop("dataset")
+    
+    output_dir.mkdir(parents=True, exist_ok=True)
     output_file = Path(output_dir) / f'{request_dict["country"]}_{dataset}_{request_dict["variable"]}_{request_dict["year"]}-{request_dict["month"]}.grib'
-
+ 
     assert output_file.parent.exists(), f"Output directory {output_file.parent} does not exist."
     
     # process the country to a bounding box
@@ -53,10 +56,23 @@ def download_era5(
     request_dict["area"] = box
     request_dict.pop("country")
 
+    # add the correct number of days
+    import calendar
+    days_in_month = calendar.monthrange(
+        int(request_dict["year"]),
+        int(request_dict["month"])
+    )[1]
+
+    request_dict["day"] = [str(d).zfill(2) for d in range(1, days_in_month + 1)]
+
     print(f"Request: {request_dict} to {output_file}")
     
     if not dry_run:
         print(f"Downloading data for {dataset} {request_dict['variable']} {request_dict['year']}-{request_dict['month']} to {output_file}")
+        
+        if output_file.exists():
+            print("File exists. Nothing to do.")
+            return str(output_file)
         client = cdsapi.Client()
         client.retrieve(dataset, request_dict, str(output_file))
 
@@ -94,13 +110,14 @@ request = {
     "variable": variable,
     "year": str(year),
     "month": str(month),
-    "day": [str(d).zfill(2) for d in day],
+    #"day": [str(d).zfill(2) for d in day],
     "time": time,
     "data_format": data_format,
-    "download_format": download_format
+    "download_format": download_format,
+    "product_type": "reanalysis"
 }
 
 print(request)
-result = download_era5(request, dry_run=False)
+result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
 print("Final result:", result)
 ```
