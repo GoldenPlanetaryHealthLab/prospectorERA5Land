@@ -117,7 +117,14 @@ request = {
     "product_type": "reanalysis"
 }
 
+import datetime
+import os
+now = datetime.datetime.now()
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
+end = datetime.datetime.now()
+print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
+
 ```

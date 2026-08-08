@@ -122,19 +122,15 @@ cds_api_config_dict <- cds_api_config |>
             "day" = unique(.x$days),
             "time" = unique(.x$hours)
         )
-    })
+    }) %>%
+    keep_at(sample(seq_along(.), 50)) # keep a random sample of 500 for testing
 ```
 
-We can test out how to render a Python notebook from here using `quarto`:
+We can test out how to render a Python notebook from here using `quarto`
+
 
 ```{r}
-
-```
-
-The test below proves that we can run the Python notebook from R using `quarto`:
-
-```{r}
- 
+{
     library(furrr)
     library(quarto)
     library(stringr)
@@ -192,8 +188,10 @@ The test below proves that we can run the Python notebook from R using `quarto`:
             )
         }) -> results
 
-
+}
 ```
+
+The test above proves that we can run the Python notebook from R using `quarto`!
 
 In this manner, we can treat quarto like an API, where the parameters can be
 passed back and forth from language to language since Quarto converts them

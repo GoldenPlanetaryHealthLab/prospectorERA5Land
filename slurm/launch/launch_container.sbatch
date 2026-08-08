@@ -1,10 +1,10 @@
 #!/bin/sh
 
-#SBATCH --cpus-per-task       6
+#SBATCH --cpus-per-task       36
 #SBATCH --error               /n/holylabs/LABS/cgolden_lab/Lab/frontier/works/prospectors/prospectorERA5/slurm/launch/logs/launch-%j.err
 #SBATCH --job-name            prospectorERA5-vscode
 #SBATCH --mail-user           aaaapr3lk7gfdswioulcmvi3te@harvard.org.slack.com
-#SBATCH --mem                 32G
+#SBATCH --mem                 64G
 #SBATCH --output              /n/holylabs/LABS/cgolden_lab/Lab/frontier/works/prospectors/prospectorERA5/slurm/launch/logs/launch-%j.out
 #SBATCH --partition           hsph
 #SBATCH --time                04:00:00
