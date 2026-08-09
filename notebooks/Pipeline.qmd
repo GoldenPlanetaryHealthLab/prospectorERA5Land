@@ -122,8 +122,8 @@ cds_api_config_dict <- cds_api_config |>
             "day" = unique(.x$days),
             "time" = unique(.x$hours)
         )
-    }) %>%
-    keep_at(sample(seq_along(.), 50)) # keep a random sample of 500 for testing
+    }) #%>%
+    #keep_at(sample(seq_along(.), 50)) # keep a random sample of 500 for testing
 ```
 
 We can test out how to render a Python notebook from here using `quarto`

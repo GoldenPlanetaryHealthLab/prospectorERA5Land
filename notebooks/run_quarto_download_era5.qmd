@@ -1,0 +1,15 @@
+---
+title: "Running `download_era5` As A Targets Job Executable"
+format: html
+---
+
+In this notebook, we're just going to wrap the
+`download_era5` notebook in a `targets` job so that it
+can get parallelised and handled efficiently.
+
+```{r}
+# Define the targets
+library(targets)
+
+cds_api_config <- tar_read(cds_api_config_dict)[[1]]
+```
