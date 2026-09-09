@@ -93,9 +93,11 @@ request = {
     "download_format": download_format,
     "product_type": "reanalysis"
 }
+
 import datetime
+import os
 now = datetime.datetime.now()
-print(f"Starting download at {now}")
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
 end = datetime.datetime.now()
@@ -103,16 +105,16 @@ print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    Starting download at 2026-08-08 15:25:24.036485
+    Starting download at 2026-08-26 07:16:51.618699, PID: 284312
     {'country': 'NPL', 'dataset': 'reanalysis-era5-land', 'variable': 'geopotential', 'year': '2010', 'month': '10', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
     Request: {'variable': 'geopotential', 'year': '2010', 'month': '10', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [30.3875, 80.0516601563, 26.3603027344, 88.1615234375], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31']} to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_geopotential_2010-10.grib
     Downloading data for reanalysis-era5-land geopotential 2010-10 to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_geopotential_2010-10.grib
 
-    2026-08-08 15:25:24,867 INFO Request ID is 2bb8ce8d-5d53-4d0b-8e4a-6708f589276e
-    2026-08-08 15:25:25,004 INFO status has been updated to accepted
-    2026-08-08 15:31:48,563 INFO status has been updated to successful
+    2026-08-26 07:16:52,668 INFO Request ID is 51ff752a-73a7-4b43-9396-64251249f133
+    2026-08-26 07:16:52,786 INFO status has been updated to accepted
+    2026-08-26 08:23:36,466 INFO status has been updated to successful
 
-    a473921f374d3409726c97334b60dbd4.nc:   0%|          | 0.00/30.4k [00:00<?, ?B/s]
+    569b8a1609653dfc58aed2ed95ac9c70.nc:   0%|          | 0.00/30.4k [00:00<?, ?B/s]
 
-    Finished download at 2026-08-08 15:31:49.739744, took 0:06:25.703259
+    Finished download at 2026-08-26 08:23:37.646116, took 1:06:46.027417
     Final result: /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_geopotential_2010-10.grib

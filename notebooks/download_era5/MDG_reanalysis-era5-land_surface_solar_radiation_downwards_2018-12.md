@@ -93,9 +93,11 @@ request = {
     "download_format": download_format,
     "product_type": "reanalysis"
 }
+
 import datetime
+import os
 now = datetime.datetime.now()
-print(f"Starting download at {now}")
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
 end = datetime.datetime.now()
@@ -103,10 +105,17 @@ print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    Starting download at 2026-08-08 15:12:03.820163
-    {'country': 'MDG', 'dataset': 'reanalysis-era5-single-levels', 'variable': '10m_v_component_of_wind', 'year': '2018', 'month': '07', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
-    Request: {'variable': '10m_v_component_of_wind', 'year': '2018', 'month': '07', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [-12.0795898437, 43.2571289063, -25.5705078125, 50.4827148438], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31']} to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_10m_v_component_of_wind_2018-07.grib
-    Downloading data for reanalysis-era5-single-levels 10m_v_component_of_wind 2018-07 to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_10m_v_component_of_wind_2018-07.grib
-    File exists. Nothing to do.
-    Finished download at 2026-08-08 15:12:03.825988, took 0:00:00.005825
-    Final result: /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_10m_v_component_of_wind_2018-07.grib
+    Starting download at 2026-08-14 23:23:53.285492, PID: 2408375
+    {'country': 'MDG', 'dataset': 'reanalysis-era5-land', 'variable': 'surface_solar_radiation_downwards', 'year': '2018', 'month': '12', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
+    Request: {'variable': 'surface_solar_radiation_downwards', 'year': '2018', 'month': '12', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [-12.0795898437, 43.2571289063, -25.5705078125, 50.4827148438], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31']} to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_surface_solar_radiation_downwards_2018-12.grib
+    Downloading data for reanalysis-era5-land surface_solar_radiation_downwards 2018-12 to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_surface_solar_radiation_downwards_2018-12.grib
+
+    2026-08-14 23:23:54,028 INFO Request ID is b6a5605a-c6a5-4ba6-adab-37e7d6671523
+    2026-08-14 23:23:54,198 INFO status has been updated to accepted
+    2026-08-15 02:58:59,142 INFO status has been updated to running
+    2026-08-15 03:00:59,478 INFO status has been updated to successful
+
+    8c229def405a76bfeb03d88ce355d29d.grib:   0%|          | 0.00/11.8M [00:00<?, ?B/s]
+
+    Finished download at 2026-08-15 03:01:01.652770, took 3:37:08.367278
+    Final result: /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_surface_solar_radiation_downwards_2018-12.grib

@@ -93,9 +93,11 @@ request = {
     "download_format": download_format,
     "product_type": "reanalysis"
 }
+
 import datetime
+import os
 now = datetime.datetime.now()
-print(f"Starting download at {now}")
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
 end = datetime.datetime.now()
@@ -103,17 +105,17 @@ print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    Starting download at 2026-08-08 15:37:59.943559
+    Starting download at 2026-08-31 00:12:03.148771, PID: 3132695
     {'country': 'NPL', 'dataset': 'reanalysis-era5-single-levels', 'variable': '10m_u_component_of_wind', 'year': '2010', 'month': '09', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
     Request: {'variable': '10m_u_component_of_wind', 'year': '2010', 'month': '09', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [30.3875, 80.0516601563, 26.3603027344, 88.1615234375], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30']} to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_10m_u_component_of_wind_2010-09.grib
     Downloading data for reanalysis-era5-single-levels 10m_u_component_of_wind 2010-09 to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_10m_u_component_of_wind_2010-09.grib
 
-    2026-08-08 15:38:00,968 INFO Request ID is 33e6f92d-efec-40ed-9eb2-d0a22fb596fb
-    2026-08-08 15:38:01,102 INFO status has been updated to accepted
-    2026-08-08 15:42:22,894 INFO status has been updated to running
-    2026-08-08 15:44:23,865 INFO status has been updated to successful
+    2026-08-31 00:12:04,014 INFO Request ID is 51b66f26-1eb7-4a06-aace-1b0e1fca1abf
+    2026-08-31 00:12:04,130 INFO status has been updated to accepted
+    2026-08-31 01:20:42,950 INFO status has been updated to running
+    2026-08-31 01:22:43,285 INFO status has been updated to successful
 
-    b5fab7237907f2c3ec1d373e43e9d282.grib:   0%|          | 0.00/796k [00:00<?, ?B/s]
+    24c2afaa028fd7c3c46c576c201198a1.grib:   0%|          | 0.00/796k [00:00<?, ?B/s]
 
-    Finished download at 2026-08-08 15:44:25.389626, took 0:06:25.446067
+    Finished download at 2026-08-31 01:22:44.810682, took 1:10:41.661911
     Final result: /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_10m_u_component_of_wind_2010-09.grib

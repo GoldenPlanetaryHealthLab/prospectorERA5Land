@@ -93,9 +93,11 @@ request = {
     "download_format": download_format,
     "product_type": "reanalysis"
 }
+
 import datetime
+import os
 now = datetime.datetime.now()
-print(f"Starting download at {now}")
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
 end = datetime.datetime.now()
@@ -103,17 +105,18 @@ print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    Starting download at 2026-08-08 15:50:35.942845
+    Starting download at 2026-09-05 08:11:18.094992, PID: 3508828
     {'country': 'NPL', 'dataset': 'reanalysis-era5-single-levels', 'variable': 'total_precipitation', 'year': '2017', 'month': '05', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
     Request: {'variable': 'total_precipitation', 'year': '2017', 'month': '05', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [30.3875, 80.0516601563, 26.3603027344, 88.1615234375], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31']} to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_total_precipitation_2017-05.grib
     Downloading data for reanalysis-era5-single-levels total_precipitation 2017-05 to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_total_precipitation_2017-05.grib
 
-    2026-08-08 15:50:37,069 INFO Request ID is 6c7dbbba-43ed-4db6-a753-5ea949ae1d31
-    2026-08-08 15:50:37,197 INFO status has been updated to accepted
-    2026-08-08 15:53:30,462 INFO status has been updated to running
-    2026-08-08 15:54:57,404 INFO status has been updated to successful
+    2026-09-05 08:11:19,021 INFO Request ID is 66b2a2b6-5b91-4a9b-9033-8a3791bb028a
+    2026-09-05 08:11:19,134 INFO status has been updated to accepted
+    Recovering from HTTP error [500 Internal Server Error], attempt 1 of 500
+    Retrying in 120 seconds
+    2026-09-05 16:02:18,967 INFO status has been updated to successful
 
-    7d2ce973462d0e9402117b2b33382245.grib:   0%|          | 0.00/822k [00:00<?, ?B/s]
+    c74c3d0e623255d8f95d87484f99d580.grib:   0%|          | 0.00/822k [00:00<?, ?B/s]
 
-    Finished download at 2026-08-08 15:54:58.930937, took 0:04:22.988092
+    Finished download at 2026-09-05 16:02:20.795264, took 7:51:02.700272
     Final result: /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_total_precipitation_2017-05.grib

@@ -94,20 +94,28 @@ request = {
     "product_type": "reanalysis"
 }
 
+import datetime
+import os
+now = datetime.datetime.now()
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
+end = datetime.datetime.now()
+print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
+    Starting download at 2026-08-30 21:44:04.728708, PID: 2963203
     {'country': 'NPL', 'dataset': 'reanalysis-era5-land', 'variable': 'volumetric_soil_water_layer_2', 'year': '2019', 'month': '11', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
     Request: {'variable': 'volumetric_soil_water_layer_2', 'year': '2019', 'month': '11', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [30.3875, 80.0516601563, 26.3603027344, 88.1615234375], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30']} to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_volumetric_soil_water_layer_2_2019-11.grib
     Downloading data for reanalysis-era5-land volumetric_soil_water_layer_2 2019-11 to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_volumetric_soil_water_layer_2_2019-11.grib
 
-    2026-08-08 09:25:15,392 INFO Request ID is a65c18a1-c9dd-456f-9ee2-72f7bacb66fd
-    2026-08-08 09:25:15,827 INFO status has been updated to accepted
-    2026-08-08 09:28:10,371 INFO status has been updated to running
-    2026-08-08 09:29:37,234 INFO status has been updated to successful
+    2026-08-30 21:44:06,493 INFO Request ID is e44fda2d-b93c-41b0-bcd4-968f9908f00d
+    2026-08-30 21:44:06,609 INFO status has been updated to accepted
+    2026-08-30 22:56:42,748 INFO status has been updated to running
+    2026-08-30 22:58:43,098 INFO status has been updated to successful
 
-    cadead0c88faa48d84ab92f3b17cbb05.grib:   0%|          | 0.00/4.52M [00:00<?, ?B/s]
+    158cf5f4928e6ec5c1c7049f8a43c31b.grib:   0%|          | 0.00/4.52M [00:00<?, ?B/s]
 
+    Finished download at 2026-08-30 22:58:45.086521, took 1:14:40.357813
     Final result: /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_volumetric_soil_water_layer_2_2019-11.grib

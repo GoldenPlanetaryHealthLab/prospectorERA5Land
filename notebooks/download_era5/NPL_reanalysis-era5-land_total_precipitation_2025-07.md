@@ -93,9 +93,11 @@ request = {
     "download_format": download_format,
     "product_type": "reanalysis"
 }
+
 import datetime
+import os
 now = datetime.datetime.now()
-print(f"Starting download at {now}")
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
 end = datetime.datetime.now()
@@ -103,17 +105,17 @@ print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    Starting download at 2026-08-08 15:29:24.655221
+    Starting download at 2026-08-29 13:31:32.326674, PID: 1394899
     {'country': 'NPL', 'dataset': 'reanalysis-era5-land', 'variable': 'total_precipitation', 'year': '2025', 'month': '07', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
     Request: {'variable': 'total_precipitation', 'year': '2025', 'month': '07', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [30.3875, 80.0516601563, 26.3603027344, 88.1615234375], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31']} to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_total_precipitation_2025-07.grib
     Downloading data for reanalysis-era5-land total_precipitation 2025-07 to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_total_precipitation_2025-07.grib
 
-    2026-08-08 15:29:25,414 INFO Request ID is b6445df0-ac77-4bbb-8215-cf5133e9e564
-    2026-08-08 15:29:25,551 INFO status has been updated to accepted
-    2026-08-08 15:32:20,222 INFO status has been updated to running
-    2026-08-08 15:37:48,491 INFO status has been updated to successful
+    2026-08-29 13:31:33,075 INFO Request ID is 8c6d7c3a-bf96-4de7-8b4d-d5c196d33ac4
+    2026-08-29 13:31:33,202 INFO status has been updated to accepted
+    2026-08-29 15:04:16,006 INFO status has been updated to running
+    2026-08-29 15:06:16,396 INFO status has been updated to successful
 
-    db257a632a620d8bc90d80296be7cbbb.grib:   0%|          | 0.00/6.97M [00:00<?, ?B/s]
+    7c1c4d4d3d201226b8c26c4f41be9110.grib:   0%|          | 0.00/6.97M [00:00<?, ?B/s]
 
-    Finished download at 2026-08-08 15:37:50.545191, took 0:08:25.889970
+    Finished download at 2026-08-29 15:06:18.594281, took 1:34:46.267607
     Final result: /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_total_precipitation_2025-07.grib

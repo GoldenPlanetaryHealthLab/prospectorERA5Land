@@ -105,16 +105,17 @@ print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    Starting download at 2026-08-08 16:00:05.349607, PID: 442006
+    Starting download at 2026-09-06 07:05:34.843065, PID: 3987630
     {'country': 'NPL', 'dataset': 'reanalysis-era5-single-levels', 'variable': 'volumetric_soil_water_layer_2', 'year': '2017', 'month': '10', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
     Request: {'variable': 'volumetric_soil_water_layer_2', 'year': '2017', 'month': '10', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [30.3875, 80.0516601563, 26.3603027344, 88.1615234375], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31']} to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_volumetric_soil_water_layer_2_2017-10.grib
     Downloading data for reanalysis-era5-single-levels volumetric_soil_water_layer_2 2017-10 to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_volumetric_soil_water_layer_2_2017-10.grib
 
-    2026-08-08 16:00:06,480 INFO Request ID is 91bb6c21-39e0-4aee-af85-5bdb343daf11
-    2026-08-08 16:00:06,620 INFO status has been updated to accepted
-    2026-08-08 16:00:43,945 INFO status has been updated to successful
+    2026-09-06 07:05:35,807 INFO Request ID is 413c7bcf-ef92-4416-8586-c5dad9c8f888
+    2026-09-06 07:05:35,926 INFO status has been updated to accepted
+    2026-09-06 11:35:10,164 INFO status has been updated to running
+    2026-09-06 11:37:10,508 INFO status has been updated to successful
 
-    488d7eda14b17940d0503bbde033ad94.grib:   0%|          | 0.00/822k [00:00<?, ?B/s]
+    4977e682d6951b88417d353c10c9768a.grib:   0%|          | 0.00/822k [00:00<?, ?B/s]
 
-    Finished download at 2026-08-08 16:00:45.646534, took 0:00:40.296927
+    Finished download at 2026-09-06 11:37:12.150422, took 4:31:37.307357
     Final result: /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_volumetric_soil_water_layer_2_2017-10.grib

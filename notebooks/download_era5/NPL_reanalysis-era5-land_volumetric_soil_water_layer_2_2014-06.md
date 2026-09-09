@@ -93,9 +93,11 @@ request = {
     "download_format": download_format,
     "product_type": "reanalysis"
 }
+
 import datetime
+import os
 now = datetime.datetime.now()
-print(f"Starting download at {now}")
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
 end = datetime.datetime.now()
@@ -103,19 +105,16 @@ print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    Starting download at 2026-08-08 15:32:52.003304
+    Starting download at 2026-08-30 20:14:47.190757, PID: 2590358
     {'country': 'NPL', 'dataset': 'reanalysis-era5-land', 'variable': 'volumetric_soil_water_layer_2', 'year': '2014', 'month': '06', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
     Request: {'variable': 'volumetric_soil_water_layer_2', 'year': '2014', 'month': '06', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [30.3875, 80.0516601563, 26.3603027344, 88.1615234375], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30']} to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_volumetric_soil_water_layer_2_2014-06.grib
     Downloading data for reanalysis-era5-land volumetric_soil_water_layer_2 2014-06 to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_volumetric_soil_water_layer_2_2014-06.grib
 
-    2026-08-08 15:32:52,786 INFO Request ID is 9ee80718-d168-4ed8-9467-2d50fb4d0a90
-    2026-08-08 15:32:52,913 INFO status has been updated to accepted
-    2026-08-08 15:41:15,019 INFO status has been updated to running
-    2026-08-08 15:43:18,000 INFO status has been updated to accepted
-    2026-08-08 15:45:18,438 INFO status has been updated to running
-    2026-08-08 15:47:19,935 INFO status has been updated to successful
+    2026-08-30 20:14:48,561 INFO Request ID is be3e8f57-de66-4ee1-96db-9a7d2a11eb95
+    2026-08-30 20:14:48,705 INFO status has been updated to accepted
+    2026-08-30 20:51:18,511 INFO status has been updated to successful
 
-    22c4938959fa2fa036e246215251be6f.grib:   0%|          | 0.00/4.52M [00:00<?, ?B/s]
+    64d19c2489e9de95fa51bf38fcea759f.grib:   0%|          | 0.00/4.52M [00:00<?, ?B/s]
 
-    Finished download at 2026-08-08 15:47:21.801506, took 0:14:29.798202
+    Finished download at 2026-08-30 20:51:20.471121, took 0:36:33.280364
     Final result: /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_volumetric_soil_water_layer_2_2014-06.grib

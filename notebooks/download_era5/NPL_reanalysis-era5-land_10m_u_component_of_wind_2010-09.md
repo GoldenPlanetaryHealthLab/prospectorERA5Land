@@ -94,20 +94,28 @@ request = {
     "product_type": "reanalysis"
 }
 
+import datetime
+import os
+now = datetime.datetime.now()
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
+end = datetime.datetime.now()
+print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
+    Starting download at 2026-08-23 03:03:40.819833, PID: 2627013
     {'country': 'NPL', 'dataset': 'reanalysis-era5-land', 'variable': '10m_u_component_of_wind', 'year': '2010', 'month': '09', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
     Request: {'variable': '10m_u_component_of_wind', 'year': '2010', 'month': '09', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [30.3875, 80.0516601563, 26.3603027344, 88.1615234375], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30']} to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_10m_u_component_of_wind_2010-09.grib
     Downloading data for reanalysis-era5-land 10m_u_component_of_wind 2010-09 to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_10m_u_component_of_wind_2010-09.grib
 
-    2026-08-08 10:03:11,955 INFO Request ID is 4ee07103-ae72-423a-a4ca-a868527e27bb
-    2026-08-08 10:03:12,083 INFO status has been updated to accepted
-    2026-08-08 10:06:06,348 INFO status has been updated to running
-    2026-08-08 10:07:33,309 INFO status has been updated to successful
+    2026-08-23 03:03:41,658 INFO Request ID is e01f075c-8478-4e6d-b30a-5b0355c533c4
+    2026-08-23 03:03:41,852 INFO status has been updated to accepted
+    2026-08-23 05:24:42,216 INFO status has been updated to running
+    2026-08-23 05:26:42,742 INFO status has been updated to successful
 
-    6251bff8aaba07d04e06f1e7f4c07fc0.grib:   0%|          | 0.00/4.52M [00:00<?, ?B/s]
+    3ddb31cc841d78a6401ff6017aae5569.grib:   0%|          | 0.00/4.52M [00:00<?, ?B/s]
 
+    Finished download at 2026-08-23 05:26:46.423031, took 2:23:05.603198
     Final result: /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_10m_u_component_of_wind_2010-09.grib

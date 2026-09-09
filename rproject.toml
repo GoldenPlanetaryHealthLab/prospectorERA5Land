@@ -37,4 +37,7 @@ dependencies = [
     "parallelly",
     "furrr",
     "tictoc",
+    "skimr",
+    "box",
+    "logger",
 ]

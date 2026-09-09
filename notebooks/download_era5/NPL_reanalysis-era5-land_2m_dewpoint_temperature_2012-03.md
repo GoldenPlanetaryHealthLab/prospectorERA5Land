@@ -93,9 +93,11 @@ request = {
     "download_format": download_format,
     "product_type": "reanalysis"
 }
+
 import datetime
+import os
 now = datetime.datetime.now()
-print(f"Starting download at {now}")
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
 end = datetime.datetime.now()
@@ -103,17 +105,16 @@ print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    Starting download at 2026-08-08 15:22:15.858209
+    Starting download at 2026-08-25 04:14:09.063532, PID: 1191197
     {'country': 'NPL', 'dataset': 'reanalysis-era5-land', 'variable': '2m_dewpoint_temperature', 'year': '2012', 'month': '03', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
     Request: {'variable': '2m_dewpoint_temperature', 'year': '2012', 'month': '03', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [30.3875, 80.0516601563, 26.3603027344, 88.1615234375], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31']} to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_2m_dewpoint_temperature_2012-03.grib
     Downloading data for reanalysis-era5-land 2m_dewpoint_temperature 2012-03 to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_2m_dewpoint_temperature_2012-03.grib
 
-    2026-08-08 15:22:16,960 INFO Request ID is d19feb83-0961-4052-993e-c18c8a2e18f3
-    2026-08-08 15:22:17,076 INFO status has been updated to accepted
-    2026-08-08 15:23:35,151 INFO status has been updated to running
-    2026-08-08 15:25:11,753 INFO status has been updated to successful
+    2026-08-25 04:14:09,726 INFO Request ID is a1748876-0e5d-48e4-8889-8ee960425d22
+    2026-08-25 04:14:09,845 INFO status has been updated to accepted
+    2026-08-25 04:18:29,533 INFO status has been updated to successful
 
-    b49472bd5aad57c804ab1262784b7837.grib:   0%|          | 0.00/4.67M [00:00<?, ?B/s]
+    865df8297de2e8e17caf8b1cd3c6230d.grib:   0%|          | 0.00/4.67M [00:00<?, ?B/s]
 
-    Finished download at 2026-08-08 15:25:13.594733, took 0:02:57.736524
+    Finished download at 2026-08-25 04:18:31.704309, took 0:04:22.640777
     Final result: /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_2m_dewpoint_temperature_2012-03.grib

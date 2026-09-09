@@ -93,9 +93,11 @@ request = {
     "download_format": download_format,
     "product_type": "reanalysis"
 }
+
 import datetime
+import os
 now = datetime.datetime.now()
-print(f"Starting download at {now}")
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
 end = datetime.datetime.now()
@@ -103,16 +105,17 @@ print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    Starting download at 2026-08-08 15:12:09.577355
+    Starting download at 2026-08-22 10:13:41.793707, PID: 2332919
     {'country': 'MDG', 'dataset': 'reanalysis-era5-single-levels', 'variable': 'volumetric_soil_water_layer_1', 'year': '2013', 'month': '12', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
     Request: {'variable': 'volumetric_soil_water_layer_1', 'year': '2013', 'month': '12', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [-12.0795898437, 43.2571289063, -25.5705078125, 50.4827148438], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31']} to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_volumetric_soil_water_layer_1_2013-12.grib
     Downloading data for reanalysis-era5-single-levels volumetric_soil_water_layer_1 2013-12 to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_volumetric_soil_water_layer_1_2013-12.grib
 
-    2026-08-08 15:12:14,163 INFO Request ID is 9ac3246b-efc1-4da3-b870-e87d3aaf9aef
-    2026-08-08 15:12:14,276 INFO status has been updated to accepted
-    2026-08-08 15:18:38,733 INFO status has been updated to successful
+    2026-08-22 10:13:42,816 INFO Request ID is f63283ec-0cd8-46fc-a90b-f0939c3ab8a1
+    2026-08-22 10:13:42,935 INFO status has been updated to accepted
+    2026-08-22 11:14:22,142 INFO status has been updated to running
+    2026-08-22 11:16:22,507 INFO status has been updated to successful
 
-    b8865892c3a53ecdb41d42472d889d6a.grib:   0%|          | 0.00/2.22M [00:00<?, ?B/s]
+    12f182443a806a19be267cd173e7aac3.grib:   0%|          | 0.00/2.22M [00:00<?, ?B/s]
 
-    Finished download at 2026-08-08 15:18:40.450335, took 0:06:30.872980
+    Finished download at 2026-08-22 11:16:24.460640, took 1:02:42.666933
     Final result: /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_volumetric_soil_water_layer_1_2013-12.grib

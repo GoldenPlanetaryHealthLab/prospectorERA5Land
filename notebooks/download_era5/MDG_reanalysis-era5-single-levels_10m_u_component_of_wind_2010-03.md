@@ -94,22 +94,28 @@ request = {
     "product_type": "reanalysis"
 }
 
+import datetime
+import os
+now = datetime.datetime.now()
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
+end = datetime.datetime.now()
+print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
+    Starting download at 2026-08-16 21:47:19.967854, PID: 4059888
     {'country': 'MDG', 'dataset': 'reanalysis-era5-single-levels', 'variable': '10m_u_component_of_wind', 'year': '2010', 'month': '03', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
     Request: {'variable': '10m_u_component_of_wind', 'year': '2010', 'month': '03', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [-12.0795898437, 43.2571289063, -25.5705078125, 50.4827148438], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31']} to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_10m_u_component_of_wind_2010-03.grib
     Downloading data for reanalysis-era5-single-levels 10m_u_component_of_wind 2010-03 to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_10m_u_component_of_wind_2010-03.grib
 
-    Recovering from HTTP error [502 Bad Gateway], attempt 1 of 500
-    Retrying in 120 seconds
-    2026-08-08 09:28:32,364 INFO Request ID is d14f08e7-0254-4d89-9e3b-9059f8d52fe6
-    2026-08-08 09:28:32,502 INFO status has been updated to accepted
-    2026-08-08 09:32:53,198 INFO status has been updated to running
-    2026-08-08 09:34:53,647 INFO status has been updated to successful
+    2026-08-16 21:47:21,289 INFO Request ID is a5cda635-432b-4e68-9b74-09ca494fdb87
+    2026-08-16 21:47:21,410 INFO status has been updated to accepted
+    2026-08-16 23:08:03,495 INFO status has been updated to running
+    2026-08-16 23:10:03,850 INFO status has been updated to successful
 
-    b378da7a0dc59fdb7204085b381f26b9.grib:   0%|          | 0.00/2.22M [00:00<?, ?B/s]
+    5e11286944aee59a5d7623912ab17c33.grib:   0%|          | 0.00/2.22M [00:00<?, ?B/s]
 
+    Finished download at 2026-08-16 23:10:05.767626, took 1:22:45.799772
     Final result: /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_10m_u_component_of_wind_2010-03.grib

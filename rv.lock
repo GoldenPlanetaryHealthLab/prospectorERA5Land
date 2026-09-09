@@ -168,6 +168,13 @@ dependencies = [
 ]
 
 [[packages]]
+name = "box"
+version = "1.2.2"
+source = { repository = "https://cran.r-project.org/" }
+force_source = false
+dependencies = []
+
+[[packages]]
 name = "brew"
 version = "1.0-10"
 source = { repository = "https://cran.r-project.org/" }
@@ -735,6 +742,13 @@ force_source = false
 dependencies = []
 
 [[packages]]
+name = "logger"
+version = "0.4.2"
+source = { repository = "https://cran.r-project.org/" }
+force_source = false
+dependencies = []
+
+[[packages]]
 name = "lubridate"
 version = "1.9.5"
 source = { repository = "https://cran.r-project.org/" }
@@ -1023,6 +1037,18 @@ dependencies = [
 ]
 
 [[packages]]
+name = "repr"
+version = "1.1.7"
+source = { repository = "https://cran.r-project.org/" }
+force_source = false
+dependencies = [
+    "htmltools",
+    "jsonlite",
+    { name = "pillar", requirement = "(>= 1.4.0)" },
+    "base64enc",
+]
+
+[[packages]]
 name = "reticulate"
 version = "1.46.0"
 source = { repository = "https://cran.r-project.org/" }
@@ -1160,6 +1186,26 @@ dependencies = [
     { name = "s2", requirement = "(>= 1.1.0)" },
     { name = "units", requirement = "(>= 0.7-0)" },
     "Rcpp",
+]
+
+[[packages]]
+name = "skimr"
+version = "2.2.2"
+source = { repository = "https://cran.r-project.org/" }
+force_source = false
+dependencies = [
+    "cli",
+    { name = "dplyr", requirement = "(>= 1.0.0)" },
+    { name = "knitr", requirement = "(>= 1.2)" },
+    { name = "pillar", requirement = "(>= 1.6.4)" },
+    "purrr",
+    "repr",
+    "rlang",
+    { name = "stringr", requirement = "(>= 1.1)" },
+    { name = "tibble", requirement = "(>= 2.0.0)" },
+    { name = "tidyr", requirement = "(>= 1.0)" },
+    { name = "tidyselect", requirement = "(>= 1.0.0)" },
+    { name = "vctrs", requirement = "(>= 0.5.0)" },
 ]
 
 [[packages]]

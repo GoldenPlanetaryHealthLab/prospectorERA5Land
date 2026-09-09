@@ -94,20 +94,21 @@ request = {
     "product_type": "reanalysis"
 }
 
+import datetime
+import os
+now = datetime.datetime.now()
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
+end = datetime.datetime.now()
+print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    {'country': 'MDG', 'dataset': 'reanalysis-era5-single-levels', 'variable': 'volumetric_soil_water_layer_2', 'year': '2017', 'month': '04', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
-    Request: {'variable': 'volumetric_soil_water_layer_2', 'year': '2017', 'month': '04', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [-12.0795898437, 43.2571289063, -25.5705078125, 50.4827148438], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30']} to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_volumetric_soil_water_layer_2_2017-04.grib
-    Downloading data for reanalysis-era5-single-levels volumetric_soil_water_layer_2 2017-04 to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_volumetric_soil_water_layer_2_2017-04.grib
-
-    2026-08-08 09:37:57,333 INFO Request ID is 87334262-a46e-4533-835e-036f6b8a2c05
-    2026-08-08 09:37:57,476 INFO status has been updated to accepted
-    2026-08-08 09:42:18,919 INFO status has been updated to running
-    2026-08-08 09:44:19,268 INFO status has been updated to successful
-
-    fa1bdb541275e102b0f2ada942358236.grib:   0%|          | 0.00/2.15M [00:00<?, ?B/s]
-
-    Final result: /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_volumetric_soil_water_layer_2_2017-04.grib
+    Starting download at 2026-08-14 18:04:27.088348, PID: 1772376
+    {'country': 'MDG', 'dataset': 'reanalysis-era5-land', 'variable': '10m_u_component_of_wind', 'year': '2021', 'month': '02', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
+    Request: {'variable': '10m_u_component_of_wind', 'year': '2021', 'month': '02', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [-12.0795898437, 43.2571289063, -25.5705078125, 50.4827148438], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28']} to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_10m_u_component_of_wind_2021-02.grib
+    Downloading data for reanalysis-era5-land 10m_u_component_of_wind 2021-02 to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_10m_u_component_of_wind_2021-02.grib
+    File exists. Nothing to do.
+    Finished download at 2026-08-14 18:04:27.111214, took 0:00:00.022866
+    Final result: /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_10m_u_component_of_wind_2021-02.grib

@@ -34,6 +34,15 @@ def download_era5(
     request_dict["area"] = box
     request_dict.pop("country")
 
+    # add the correct number of days
+    import calendar
+    days_in_month = calendar.monthrange(
+        int(request_dict["year"]),
+        int(request_dict["month"])
+    )[1]
+
+    request_dict["day"] = [str(d).zfill(2) for d in range(1, days_in_month + 1)]
+
     print(f"Request: {request_dict} to {output_file}")
     
     if not dry_run:
@@ -78,26 +87,35 @@ request = {
     "variable": variable,
     "year": str(year),
     "month": str(month),
-    "day": [str(d).zfill(2) for d in day],
+    #"day": [str(d).zfill(2) for d in day],
     "time": time,
     "data_format": data_format,
-    "download_format": download_format
+    "download_format": download_format,
+    "product_type": "reanalysis"
 }
 
+import datetime
+import os
+now = datetime.datetime.now()
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
+end = datetime.datetime.now()
+print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    {'country': 'MDG', 'dataset': 'reanalysis-era5-land', 'variable': 'total_precipitation', 'year': '2021', 'month': '06', 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31'], 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived'}
-    Request: {'variable': 'total_precipitation', 'year': '2021', 'month': '06', 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31'], 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'area': [-12.0795898437, 43.2571289063, -25.5705078125, 50.4827148438]} to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_total_precipitation_2021-06.grib
+    Starting download at 2026-08-15 19:35:34.024864, PID: 3299605
+    {'country': 'MDG', 'dataset': 'reanalysis-era5-land', 'variable': 'total_precipitation', 'year': '2021', 'month': '06', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
+    Request: {'variable': 'total_precipitation', 'year': '2021', 'month': '06', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [-12.0795898437, 43.2571289063, -25.5705078125, 50.4827148438], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30']} to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_total_precipitation_2021-06.grib
     Downloading data for reanalysis-era5-land total_precipitation 2021-06 to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_total_precipitation_2021-06.grib
 
-    2026-08-08 07:52:16,470 INFO Request ID is 408bcd2a-0231-4e4d-9ba8-4ce05d4e1680
-    2026-08-08 07:52:16,607 INFO status has been updated to accepted
-    2026-08-08 07:52:30,644 INFO status has been updated to running
-    2026-08-08 07:54:17,947 INFO status has been updated to successful
+    2026-08-15 19:35:34,693 INFO Request ID is 4362fed0-ec4b-400a-8ab3-7474fec56092
+    2026-08-15 19:35:34,825 INFO status has been updated to accepted
+    2026-08-15 21:02:12,330 INFO status has been updated to running
+    2026-08-15 21:04:12,673 INFO status has been updated to successful
 
-    5595252762bb952b6e12a3da93780bae.grib:   0%|          | 0.00/11.4M [00:00<?, ?B/s]
+    4c6b8dbe9a194362ac9ef9f3b2587dd8.grib:   0%|          | 0.00/11.4M [00:00<?, ?B/s]
 
+    Finished download at 2026-08-15 21:04:14.832392, took 1:28:40.807528
     Final result: /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_total_precipitation_2021-06.grib

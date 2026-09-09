@@ -105,10 +105,17 @@ print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    Starting download at 2026-08-08 16:00:05.356121, PID: 441972
-    {'country': 'NPL', 'dataset': 'reanalysis-era5-single-levels', 'variable': 'volumetric_soil_water_layer_2', 'year': '2010', 'month': '09', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
-    Request: {'variable': 'volumetric_soil_water_layer_2', 'year': '2010', 'month': '09', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [30.3875, 80.0516601563, 26.3603027344, 88.1615234375], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30']} to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_volumetric_soil_water_layer_2_2010-09.grib
-    Downloading data for reanalysis-era5-single-levels volumetric_soil_water_layer_2 2010-09 to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_volumetric_soil_water_layer_2_2010-09.grib
-    File exists. Nothing to do.
-    Finished download at 2026-08-08 16:00:05.359222, took 0:00:00.003101
-    Final result: /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_volumetric_soil_water_layer_2_2010-09.grib
+    Starting download at 2026-09-06 02:17:26.073706, PID: 3872783
+    {'country': 'NPL', 'dataset': 'reanalysis-era5-single-levels', 'variable': 'volumetric_soil_water_layer_2', 'year': '2015', 'month': '03', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
+    Request: {'variable': 'volumetric_soil_water_layer_2', 'year': '2015', 'month': '03', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [30.3875, 80.0516601563, 26.3603027344, 88.1615234375], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31']} to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_volumetric_soil_water_layer_2_2015-03.grib
+    Downloading data for reanalysis-era5-single-levels volumetric_soil_water_layer_2 2015-03 to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_volumetric_soil_water_layer_2_2015-03.grib
+
+    2026-09-06 02:17:28,110 INFO Request ID is e763b61f-3cac-47ee-b9d0-6967f3f9f2b2
+    2026-09-06 02:17:28,225 INFO status has been updated to accepted
+    2026-09-06 06:14:49,177 INFO status has been updated to running
+    2026-09-06 06:16:49,526 INFO status has been updated to successful
+
+    3174e56e1e3f921362a5031c90cf40ed.grib:   0%|          | 0.00/822k [00:00<?, ?B/s]
+
+    Finished download at 2026-09-06 06:16:51.279762, took 3:59:25.206056
+    Final result: /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_volumetric_soil_water_layer_2_2015-03.grib

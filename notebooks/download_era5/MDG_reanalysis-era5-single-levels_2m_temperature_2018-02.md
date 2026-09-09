@@ -93,9 +93,11 @@ request = {
     "download_format": download_format,
     "product_type": "reanalysis"
 }
+
 import datetime
+import os
 now = datetime.datetime.now()
-print(f"Starting download at {now}")
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
 end = datetime.datetime.now()
@@ -103,16 +105,10 @@ print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    Starting download at 2026-08-08 15:09:09.045479
-    {'country': 'MDG', 'dataset': 'reanalysis-era5-single-levels', 'variable': 'surface_pressure', 'year': '2017', 'month': '03', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
-    Request: {'variable': 'surface_pressure', 'year': '2017', 'month': '03', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [-12.0795898437, 43.2571289063, -25.5705078125, 50.4827148438], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31']} to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_surface_pressure_2017-03.grib
-    Downloading data for reanalysis-era5-single-levels surface_pressure 2017-03 to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_surface_pressure_2017-03.grib
-
-    2026-08-08 15:09:09,973 INFO Request ID is 3b2cd623-ab42-422f-966b-7a893d7a20a6
-    2026-08-08 15:09:10,104 INFO status has been updated to accepted
-    2026-08-08 15:15:33,089 INFO status has been updated to successful
-
-    f17f8846bb725a12f3a87de343356996.grib:   0%|          | 0.00/2.22M [00:00<?, ?B/s]
-
-    Finished download at 2026-08-08 15:15:34.801643, took 0:06:25.756164
-    Final result: /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_surface_pressure_2017-03.grib
+    Starting download at 2026-08-19 04:18:54.187395, PID: 528258
+    {'country': 'MDG', 'dataset': 'reanalysis-era5-single-levels', 'variable': '2m_temperature', 'year': '2018', 'month': '02', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
+    Request: {'variable': '2m_temperature', 'year': '2018', 'month': '02', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [-12.0795898437, 43.2571289063, -25.5705078125, 50.4827148438], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28']} to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_2m_temperature_2018-02.grib
+    Downloading data for reanalysis-era5-single-levels 2m_temperature 2018-02 to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_2m_temperature_2018-02.grib
+    File exists. Nothing to do.
+    Finished download at 2026-08-19 04:18:54.191291, took 0:00:00.003896
+    Final result: /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_2m_temperature_2018-02.grib

@@ -94,20 +94,21 @@ request = {
     "product_type": "reanalysis"
 }
 
+import datetime
+import os
+now = datetime.datetime.now()
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
+end = datetime.datetime.now()
+print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
+    Starting download at 2026-08-14 18:04:59.790249, PID: 1784744
     {'country': 'MDG', 'dataset': 'reanalysis-era5-land', 'variable': '10m_u_component_of_wind', 'year': '2025', 'month': '05', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
     Request: {'variable': '10m_u_component_of_wind', 'year': '2025', 'month': '05', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [-12.0795898437, 43.2571289063, -25.5705078125, 50.4827148438], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31']} to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_10m_u_component_of_wind_2025-05.grib
     Downloading data for reanalysis-era5-land 10m_u_component_of_wind 2025-05 to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_10m_u_component_of_wind_2025-05.grib
-
-    2026-08-08 09:51:15,304 INFO Request ID is f36d71d2-713a-47e0-bbff-96bf3b240f48
-    2026-08-08 09:51:15,420 INFO status has been updated to accepted
-    2026-08-08 09:53:10,070 INFO status has been updated to running
-    2026-08-08 09:55:35,098 INFO status has been updated to successful
-
-    34e27155bbef3e34348960c6d7ea937f.grib:   0%|          | 0.00/8.16M [00:00<?, ?B/s]
-
+    File exists. Nothing to do.
+    Finished download at 2026-08-14 18:04:59.828534, took 0:00:00.038285
     Final result: /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_10m_u_component_of_wind_2025-05.grib

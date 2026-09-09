@@ -94,13 +94,27 @@ request = {
     "product_type": "reanalysis"
 }
 
+import datetime
+import os
+now = datetime.datetime.now()
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
+end = datetime.datetime.now()
+print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    {'country': 'MDG', 'dataset': 'reanalysis-era5-single-levels', 'variable': '10m_v_component_of_wind', 'year': '2023', 'month': '03', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
-    Request: {'variable': '10m_v_component_of_wind', 'year': '2023', 'month': '03', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [-12.0795898437, 43.2571289063, -25.5705078125, 50.4827148438], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31']} to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_10m_v_component_of_wind_2023-03.grib
-    Downloading data for reanalysis-era5-single-levels 10m_v_component_of_wind 2023-03 to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_10m_v_component_of_wind_2023-03.grib
-    File exists. Nothing to do.
-    Final result: /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_10m_v_component_of_wind_2023-03.grib
+    Starting download at 2026-08-16 04:44:51.275191, PID: 3572293
+    {'country': 'MDG', 'dataset': 'reanalysis-era5-land', 'variable': 'volumetric_soil_water_layer_1', 'year': '2019', 'month': '06', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
+    Request: {'variable': 'volumetric_soil_water_layer_1', 'year': '2019', 'month': '06', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [-12.0795898437, 43.2571289063, -25.5705078125, 50.4827148438], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30']} to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_volumetric_soil_water_layer_1_2019-06.grib
+    Downloading data for reanalysis-era5-land volumetric_soil_water_layer_1 2019-06 to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_volumetric_soil_water_layer_1_2019-06.grib
+
+    2026-08-16 04:44:52,102 INFO Request ID is 18655a9d-d31d-44c0-857a-9557744f179a
+    2026-08-16 04:44:52,221 INFO status has been updated to accepted
+    2026-08-16 08:54:05,561 INFO status has been updated to successful
+
+    de71b001d9882d667ae10796f4affa50.grib:   0%|          | 0.00/7.90M [00:00<?, ?B/s]
+
+    Finished download at 2026-08-16 08:54:07.613885, took 4:09:16.338694
+    Final result: /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_volumetric_soil_water_layer_1_2019-06.grib

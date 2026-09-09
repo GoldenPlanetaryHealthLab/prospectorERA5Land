@@ -94,19 +94,21 @@ request = {
     "product_type": "reanalysis"
 }
 
+import datetime
+import os
+now = datetime.datetime.now()
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
+end = datetime.datetime.now()
+print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
+    Starting download at 2026-08-14 18:23:47.896117, PID: 1971436
     {'country': 'MDG', 'dataset': 'reanalysis-era5-land', 'variable': 'surface_pressure', 'year': '2025', 'month': '02', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
     Request: {'variable': 'surface_pressure', 'year': '2025', 'month': '02', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [-12.0795898437, 43.2571289063, -25.5705078125, 50.4827148438], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28']} to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_surface_pressure_2025-02.grib
     Downloading data for reanalysis-era5-land surface_pressure 2025-02 to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_surface_pressure_2025-02.grib
-
-    2026-08-08 15:01:59,934 INFO Request ID is 8bab8093-c720-48ef-9fd2-5d17aeb0226a
-    2026-08-08 15:02:00,065 INFO status has been updated to accepted
-    2026-08-08 15:04:02,883 INFO status has been updated to successful
-
-    1ed418a7601de19e367ddfd30b637c13.grib:   0%|          | 0.00/7.37M [00:00<?, ?B/s]
-
+    File exists. Nothing to do.
+    Finished download at 2026-08-14 18:23:47.912227, took 0:00:00.016110
     Final result: /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-land_surface_pressure_2025-02.grib

@@ -34,6 +34,15 @@ def download_era5(
     request_dict["area"] = box
     request_dict.pop("country")
 
+    # add the correct number of days
+    import calendar
+    days_in_month = calendar.monthrange(
+        int(request_dict["year"]),
+        int(request_dict["month"])
+    )[1]
+
+    request_dict["day"] = [str(d).zfill(2) for d in range(1, days_in_month + 1)]
+
     print(f"Request: {request_dict} to {output_file}")
     
     if not dry_run:
@@ -78,26 +87,35 @@ request = {
     "variable": variable,
     "year": str(year),
     "month": str(month),
-    "day": [str(d).zfill(2) for d in day],
+    #"day": [str(d).zfill(2) for d in day],
     "time": time,
     "data_format": data_format,
-    "download_format": download_format
+    "download_format": download_format,
+    "product_type": "reanalysis"
 }
 
+import datetime
+import os
+now = datetime.datetime.now()
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
+end = datetime.datetime.now()
+print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    {'country': 'NPL', 'dataset': 'reanalysis-era5-land', 'variable': 'soil_temperature_level_1', 'year': '2015', 'month': '04', 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31'], 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived'}
-    Request: {'variable': 'soil_temperature_level_1', 'year': '2015', 'month': '04', 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31'], 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'area': [30.3875, 80.0516601563, 26.3603027344, 88.1615234375]} to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_soil_temperature_level_1_2015-04.grib
+    Starting download at 2026-08-26 10:30:09.608065, PID: 1943435
+    {'country': 'NPL', 'dataset': 'reanalysis-era5-land', 'variable': 'soil_temperature_level_1', 'year': '2015', 'month': '04', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
+    Request: {'variable': 'soil_temperature_level_1', 'year': '2015', 'month': '04', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [30.3875, 80.0516601563, 26.3603027344, 88.1615234375], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30']} to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_soil_temperature_level_1_2015-04.grib
     Downloading data for reanalysis-era5-land soil_temperature_level_1 2015-04 to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_soil_temperature_level_1_2015-04.grib
 
-    2026-08-08 08:10:43,819 INFO Request ID is ca2b1157-b8b7-4d4c-90a7-ea5238df99e2
-    2026-08-08 08:10:44,553 INFO status has been updated to accepted
-    2026-08-08 08:13:37,687 INFO status has been updated to running
-    2026-08-08 08:15:04,919 INFO status has been updated to successful
+    2026-08-26 10:30:10,420 INFO Request ID is 90f49b37-f6de-47e0-b8e1-1e0626306cf4
+    2026-08-26 10:30:10,542 INFO status has been updated to accepted
+    2026-08-26 12:07:07,073 INFO status has been updated to running
+    2026-08-26 12:11:08,235 INFO status has been updated to successful
 
-    fb5ff32b3a1d78866d622a7c577c8dc2.grib:   0%|          | 0.00/4.52M [00:00<?, ?B/s]
+    c2e38cf8fa0dfe19052c0012cfa9e2d4.grib:   0%|          | 0.00/4.52M [00:00<?, ?B/s]
 
+    Finished download at 2026-08-26 12:11:10.364278, took 1:41:00.756213
     Final result: /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-land_soil_temperature_level_1_2015-04.grib

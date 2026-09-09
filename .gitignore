@@ -363,3 +363,5 @@ rv
 .rv
 **/submitit/**
 .secrets/
+
+.nfs*

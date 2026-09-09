@@ -93,9 +93,11 @@ request = {
     "download_format": download_format,
     "product_type": "reanalysis"
 }
+
 import datetime
+import os
 now = datetime.datetime.now()
-print(f"Starting download at {now}")
+print(f"Starting download at {now}, PID: {os.getpid()}")
 print(request)
 result = download_era5(request, output_dir=here() / "data" / "intermediates" / "download_era5_nb", dry_run=False)
 end = datetime.datetime.now()
@@ -103,16 +105,17 @@ print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    Starting download at 2026-08-08 15:09:09.361450
+    Starting download at 2026-08-22 03:35:33.489901, PID: 2139531
     {'country': 'MDG', 'dataset': 'reanalysis-era5-single-levels', 'variable': 'total_precipitation', 'year': '2018', 'month': '03', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
     Request: {'variable': 'total_precipitation', 'year': '2018', 'month': '03', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [-12.0795898437, 43.2571289063, -25.5705078125, 50.4827148438], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31']} to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_total_precipitation_2018-03.grib
     Downloading data for reanalysis-era5-single-levels total_precipitation 2018-03 to /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_total_precipitation_2018-03.grib
 
-    2026-08-08 15:09:10,242 INFO Request ID is d25ceaeb-ac26-4117-8c32-fec59d47a93b
-    2026-08-08 15:09:11,570 INFO status has been updated to accepted
-    2026-08-08 15:15:31,898 INFO status has been updated to successful
+    2026-08-22 03:35:34,482 INFO Request ID is 9b783792-94ed-4a87-a996-4dcb23904a91
+    2026-08-22 03:35:34,603 INFO status has been updated to accepted
+    2026-08-22 07:02:44,308 INFO status has been updated to running
+    2026-08-22 07:04:44,669 INFO status has been updated to successful
 
-    a23ee64d6a2831b9f42a880ae8bb70f1.grib:   0%|          | 0.00/2.22M [00:00<?, ?B/s]
+    f9871e1dad761c21dcb89e8a18022db9.grib:   0%|          | 0.00/2.22M [00:00<?, ?B/s]
 
-    Finished download at 2026-08-08 15:15:34.146680, took 0:06:24.785230
+    Finished download at 2026-08-22 07:04:46.672659, took 3:29:13.182758
     Final result: /work/data/intermediates/download_era5_nb/MDG_reanalysis-era5-single-levels_total_precipitation_2018-03.grib

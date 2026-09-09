@@ -105,10 +105,16 @@ print(f"Finished download at {end}, took {end - now}")
 print("Final result:", result)
 ```
 
-    Starting download at 2026-08-08 16:00:05.356121, PID: 441972
+    Starting download at 2026-09-05 23:01:54.371413, PID: 3833997
     {'country': 'NPL', 'dataset': 'reanalysis-era5-single-levels', 'variable': 'volumetric_soil_water_layer_2', 'year': '2010', 'month': '09', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis'}
     Request: {'variable': 'volumetric_soil_water_layer_2', 'year': '2010', 'month': '09', 'time': ['00:00', '01:00', '02:00', '03:00', '04:00', '05:00', '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'], 'data_format': 'grib', 'download_format': 'unarchived', 'product_type': 'reanalysis', 'area': [30.3875, 80.0516601563, 26.3603027344, 88.1615234375], 'day': ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30']} to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_volumetric_soil_water_layer_2_2010-09.grib
     Downloading data for reanalysis-era5-single-levels volumetric_soil_water_layer_2 2010-09 to /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_volumetric_soil_water_layer_2_2010-09.grib
-    File exists. Nothing to do.
-    Finished download at 2026-08-08 16:00:05.359222, took 0:00:00.003101
+
+    2026-09-05 23:01:55,331 INFO Request ID is 8d4f48ad-1845-47b7-951a-376741cb56d6
+    2026-09-05 23:01:55,451 INFO status has been updated to accepted
+    2026-09-06 01:16:48,661 INFO status has been updated to successful
+
+    eb95244a71747dc419470ee7152fcd7c.grib:   0%|          | 0.00/796k [00:00<?, ?B/s]
+
+    Finished download at 2026-09-06 01:16:50.369548, took 2:14:55.998135
     Final result: /work/data/intermediates/download_era5_nb/NPL_reanalysis-era5-single-levels_volumetric_soil_water_layer_2_2010-09.grib
