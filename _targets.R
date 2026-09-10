@@ -46,7 +46,7 @@ tar_source()
 
 # Replace the target list below with your own:
 tar_plan(
-  tar_tangle("notebooks/Pipeline.qmd"),
+  tar_tangle("notebooks/pipeline/10_request_grid.qmd"),
   tar_target(
     raw_era5_downloads,
     run_quarto_download_era5(cds_api_config_dict, download_era5_nb),

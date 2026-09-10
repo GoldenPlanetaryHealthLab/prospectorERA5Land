@@ -364,4 +364,5 @@ rv
 **/submitit/**
 .secrets/
 
+logs/*
 .nfs*

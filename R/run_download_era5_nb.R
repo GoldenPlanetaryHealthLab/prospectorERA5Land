@@ -75,15 +75,13 @@ run_quarto_download_era5 <- function(
         "{config$country}_{config$dataset}_{config$variable}_",
         "{config$year}-{config$month}.md"
       )
-      log_path <- here(
-        "notebooks",
-        "download_era5",
-        log_md
-      )
-      
+      log_dir <- file.path(dirname(download_era5_nb), "download_era5")
+      dir.create(log_dir, recursive = TRUE, showWarnings = FALSE)
+      log_path <- file.path(log_dir, log_md)
+
       # remove old logmd if it exists
       if(file.exists(log_path)) invisible(file.remove(log_path))
-      
+
       # create the downloaded file path and dir
       grib_file <- here(
         "data",
@@ -130,6 +128,7 @@ run_quarto_download_era5 <- function(
         ) |>
         purrr::discard_at(c("time", "day"))
 
+      rendered_log_path <- file.path(dirname(temp_qmd), log_md)
       quarto::quarto_render(
         temp_qmd,
         execute_params = params,
@@ -139,6 +138,15 @@ run_quarto_download_era5 <- function(
         output_format = "gfm",
         quiet = FALSE
       )
+
+      if (!file.rename(rendered_log_path, log_path)) {
+        stop(
+          "Failed to move rendered execution record from ",
+          rendered_log_path,
+          " to ",
+          log_path
+        )
+      }
 
       end_time <- Sys.time()
 

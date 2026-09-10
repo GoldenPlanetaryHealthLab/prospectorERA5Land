@@ -1,0 +1,13 @@
+---
+title: "ERA5 Download Pipeline Manual"
+subtitle: "A Quarto-native, parallel ERA5 acquisition workflow"
+format: html
+execute:
+  eval: false
+---
+
+This site publishes the operator manual for the ERA5 download pipeline.
+The manual preserves Quarto pages as the canonical implementation while
+`targets` provides parallel scheduling.
+
+Start with the [manual cover](pipeline/00_cover.qmd).

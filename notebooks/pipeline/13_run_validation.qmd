@@ -1,0 +1,36 @@
+---
+title: "Validate a Parallel ERA5 Download Run"
+manual:
+  page: 13
+format: html
+execute:
+  eval: false
+---
+
+::: {.manual-prereq title="Locate a Completed or Interrupted Run"}
+
+TODO: Define the run identifier, expected request set, target store, output
+directory, and rendered branch-log location to inspect.
+
+:::
+
+::: {.manual-procedure title="Compare Expected and Materialized Artifacts"}
+
+TODO: Reconcile the request grid with GRIB files and execution records; report
+missing, duplicate, empty, or unexpectedly named artifacts.
+
+:::
+
+::: {.manual-procedure title="Record Failures and Provenance"}
+
+TODO: Produce a compact run manifest containing request parameters, completion
+state, file metadata, code revision, and environment identifiers.
+
+:::
+
+::: {.manual-check title="Decide Whether the Run Is Complete"}
+
+TODO: Define completion criteria and fail the check when expected artifacts or
+their provenance records are incomplete.
+
+:::

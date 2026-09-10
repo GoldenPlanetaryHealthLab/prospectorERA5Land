@@ -1,0 +1,30 @@
+---
+title: "Prerequisites and Execution Contract"
+manual:
+  page: 1
+format: html
+execute:
+  eval: false
+---
+
+::: {.manual-prereq title="Confirm Operator Access"}
+
+TODO: Specify and check the required CDS credentials, Quarto installation,
+R/Python environments, Stagecoach inputs, and writable output locations.
+
+:::
+
+::: {.manual-procedure title="Describe the Runtime Boundary"}
+
+TODO: Record which dependencies are provisioned by the development container,
+Spack, `rv`, and `uv`; distinguish operator-specific credentials from
+versioned project configuration.
+
+:::
+
+::: {.manual-check title="Verify the Execution Contract"}
+
+TODO: Add non-destructive checks for credentials, executables, input paths,
+and output-directory permissions.
+
+:::

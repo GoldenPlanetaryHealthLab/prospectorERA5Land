@@ -1,5 +1,26 @@
 project:
-  title: "prospectorERA5"
-  #output-dir: "../docs/"
-  render: 
-    - download_era5.qmd
+  type: book
+  output-dir: ../docs
+  render:
+    - pipeline/*.qmd
+
+book:
+  title: "ERA5 Download Pipeline Manual"
+  subtitle: "An executable Quarto Manual for parallel ERA5 acquisition"
+  chapters:
+    - index.qmd
+    - pipeline/00_cover.qmd
+    - pipeline/01_prerequisites.qmd
+    - pipeline/10_request_grid.qmd
+    - pipeline/11_parallel_job_adapter.qmd
+    - pipeline/12_single_cds_download.qmd
+    - pipeline/13_run_validation.qmd
+
+format:
+  html:
+    toc: true
+    code-fold: false
+    code-overflow: wrap
+
+execute:
+  freeze: auto

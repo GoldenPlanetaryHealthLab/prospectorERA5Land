@@ -1,0 +1,29 @@
+---
+title: "ERA5 Download Pipeline Manual"
+subtitle: "An executable Quarto Manual for parallel ERA5 acquisition"
+format: html
+execute:
+  eval: false
+---
+
+## Purpose
+
+This manual describes and operates the ERA5 download pipeline. It retains
+Quarto documents as the canonical implementation: `targets` schedules the
+workflow, while Quarto defines and executes its individual computational
+steps.
+
+## Intended outcomes
+
+- A declared and reviewable ERA5 request space.
+- One isolated, parameterized Quarto download job per request.
+- Reproducible GRIB outputs and branch-level execution records.
+- A validation record showing which requests completed or failed.
+
+## Page order
+
+1. Confirm prerequisites and the execution environment.
+2. Define the request grid.
+3. Define the parallel job adapter.
+4. Define the single CDS download job.
+5. Validate a completed run.

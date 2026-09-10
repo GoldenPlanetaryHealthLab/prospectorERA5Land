@@ -1,0 +1,136 @@
+---
+title: "Declare the ERA5 Request Grid"
+manual:
+  page: 10
+format: html
+execute:
+  eval: false
+---
+
+```{r}
+library(here)
+library(targets)
+library(tibble)
+library(tidyr)
+library(dplyr)
+library(lubridate)
+library(purrr)
+library(stringr)
+library(reticulate)
+```
+
+::: {.manual-prereq title="Confirm Request Scope"}
+
+The request grid relies on the Stagecoach manifest, the project input directory,
+and the canonical parameterized Quarto download page.
+
+```{r}
+#| format: file
+#| packages: [here]
+
+library(here)
+
+stagecoach_manifest <- here("stagecoach_manifest.yml")
+download_era5_nb <- here("notebooks", "pipeline", "12_single_cds_download.qmd")
+```
+
+```{r}
+#| format: file
+#| packages: [here]
+
+input_files <- list.files(
+    here("data", "inputs"),
+    recursive=T,
+    full.names=T
+)
+```
+
+:::
+
+::: {.manual-procedure title="Build and Filter the Request Grid"}
+
+The grid covers countries, ERA5 datasets and variables, and every valid hour
+in each requested month. Invalid calendar dates are removed. Geopotential is
+time invariant, so it is requested only at midnight.
+
+```{r}
+#| packages: [tibble, stringr, dplyr, lubridate, tidyr]
+
+cds_api_config <- 
+    expand_grid(
+        years = 2010:2025,
+        months = str_pad(1:12, 2, pad = "0"),
+        days = 1:31,
+        hours = str_pad(0:23, 2, pad = "0") |>
+            paste0(":00"),
+        countries = c("MDG", "NPL"),
+        data_format = "grib",
+        download_format = "unarchived",
+        datasets = c("reanalysis-era5-land", "reanalysis-era5-single-levels"),
+        variables = c(
+            "2m_temperature",
+            "2m_dewpoint_temperature",
+            "volumetric_soil_water_layer_1",
+            "volumetric_soil_water_layer_2",
+            "surface_solar_radiation_downwards",
+            "total_precipitation",
+            "10m_u_component_of_wind",
+            "10m_v_component_of_wind",
+            "surface_pressure",
+            "soil_temperature_level_1",
+            "geopotential"
+        )
+    ) |> 
+    filter(
+        # filter out invalid dates
+        !(months %in% c(4, 6, 9, 11) & days == 31) &
+        !(months == 2 & days > 29) &
+        !(months == 2 & days == 29 & !leap_year(years))
+    ) |>
+    filter(
+        # filter out time invariant variables; only need the first hour for geopotential
+        !(variables == "geopotential" & hours != "00:00")
+    )
+```
+
+:::
+
+::: {.manual-procedure title="Group Requests into Download Jobs"}
+
+Each group becomes one monthly CDS request and one dynamic `targets` branch.
+
+```{r}
+#| packages: [purrr, reticulate]
+#| iteration: list
+
+cds_api_config_dict <- cds_api_config |>
+    
+    # every single combination of the above variables is too
+    # granular, so we'll group by country, dataset, variable, year, and month
+    group_by(countries, datasets, variables, years, months) |>
+    # this yields 8,448 monthly calls, which are manageable as dynamic branches
+    group_split() |>
+    map(~ {
+        list(
+            "data_format" = unique(.x$data_format),
+            "download_format" = unique(.x$download_format),
+            "dataset" = unique(.x$datasets),
+            "variable" = unique(.x$variables),
+            "country" = unique(.x$countries),
+            "year" = unique(.x$years),
+            "month" = unique(.x$months),
+            "day" = unique(.x$days),
+            "time" = unique(.x$hours)
+        )
+    }) #%>%
+    #keep_at(sample(seq_along(.), 50)) # keep a random sample of 500 for testing
+```
+
+:::
+
+::: {.manual-check title="Check the Request Contract"}
+
+TODO: Verify expected branch count, uniqueness of output names, and a sampled
+request's CDS payload. The present full grid contains 8,448 jobs.
+
+:::
